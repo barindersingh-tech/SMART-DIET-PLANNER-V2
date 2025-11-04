@@ -1,0 +1,15 @@
+username,password,account_type,payment_method,food_type,allergy,medical,veg_type,allergies,medical_conditions
+barinder,1234,Premium,UPI,Non-Veg,Milk,BP,,,
+tejpreet,5678,Free,,Veg,,,,,
+suman,abcd,Premium,Credit Card,Veg,Peanuts,Sugar,,,
+rahul,pass123,Free,,Non-Veg,Shellfish,,,,
+manpreet,mp789,Premium,Debit Card,Veg,,Thyroid,,,
+harpreet,har123,Free,,Veg,Gluten,,,,
+navdeep,ndpass,Premium,UPI,Non-Veg,Eggs,BP,,,
+simran,sim111,Free,,Veg,,,,,
+aman,am999,Premium,Debit Card,Non-Veg,,Sugar,,,
+neha,neh45,Free,,Veg,Dairy,,,,
+prince,123456,Premium,UPI,Veg,no,,,,
+prince,12345,veg,no,no,Premium,upi,,,
+jass,12345,premium,Monthly - ₹299,,,,veg,,
+jassi,12345,premium,Monthly - ₹299

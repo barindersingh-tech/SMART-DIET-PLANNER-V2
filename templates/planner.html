@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Personalized Diet Plan</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(135deg, #f9f9f9, #d7e1ec);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            background-color: white;
+            padding: 30px 40px;
+            border-radius: 15px;
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .account-info {
+            text-align: center;
+            font-weight: 500;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            text-align: center;
+            padding: 10px;
+        }
+
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        td {
+            background-color: #f7f7f7;
+        }
+
+        .chart-container {
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        canvas {
+            max-width: 500px;
+            width: 100%;
+            height: 350px;
+            margin: 0 auto;
+        }
+
+        .back-btn {
+            display: block;
+            margin: 30px auto;
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+            text-align: center;
+            width: 200px;
+        }
+
+        .back-btn:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Your Personalized Diet Plan</h1>
+        <div class="health-info">
+    <h3>Health Summary</h3>
+    <p><strong>Goal:</strong> {{ goal|capitalize }}</p>
+    <p><strong>Your BMI:</strong> {{ bmi }} ({{ bmi_status }})</p>
+    <p><strong>Recommended Daily Calories:</strong> {{ calories }} kcal</p>
+</div>
+
+        <p class="account-info">
+            Account Type: <strong>{{ account_type|capitalize }}</strong><br>
+            Total Calories: <strong>{{ calories }}</strong> kcal
+        </p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Meal Type</th>
+                    <th>Food Items</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for meal_type, items in meals.items() %}
+                <tr>
+                    <td>{{ meal_type|capitalize }}</td>
+                    <td>{{ ", ".join(items) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="chart-container">
+            <h3>Calorie Distribution by Meal</h3>
+            <canvas id="calorieChart"></canvas>
+        </div>
+
+        <a href="{{ url_for('diet_form') }}" class="back-btn">Go Back</a>
+    </div>
+
+    <script>
+        const mealData = {{ meals|tojson }};
+        const totalCalories = {{ calories }};
+        
+        // Approximate calorie distribution
+        const calorieDist = {};
+        const mealTypes = Object.keys(mealData);
+        const mealCount = mealTypes.length;
+        const baseCalories = totalCalories / mealCount;
+
+        mealTypes.forEach(type => calorieDist[type] = baseCalories);
+
+        const ctx = document.getElementById('calorieChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'pie',
+            data: {
+                labels: Object.keys(calorieDist).map(k => k.charAt(0).toUpperCase() + k.slice(1)),
+                datasets: [{
+                    data: Object.values(calorieDist),
+                    backgroundColor: [
+                        '#4CAF50', '#FF9800', '#03A9F4', '#E91E63'
+                    ],
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { font: { size: 14 } }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                const label = context.label || '';
+                                const value = context.parsed;
+                                return `${label}: ${value.toFixed(0)} kcal`;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

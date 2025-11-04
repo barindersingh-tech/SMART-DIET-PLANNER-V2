@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Create Account</title>
+  <style>
+    body { font-family: Arial; background: #f1f2f6; text-align: center; }
+    form {
+      display: inline-block;
+      background: #fff;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      margin-top: 40px;
+      text-align: left;
+    }
+    label { display: block; margin-top: 10px; font-weight: bold; }
+    input, select, textarea {
+      width: 100%; padding: 8px; margin-top: 5px; border-radius: 5px; border: 1px solid #ccc;
+    }
+    button {
+      background: #00b894; color: white; border: none; padding: 10px 15px;
+      border-radius: 5px; cursor: pointer; margin-top: 15px;
+    }
+    button:hover { background: #55efc4; }
+  </style>
+</head>
+<body>
+
+  <h2>Create Your Account</h2>
+
+  <form method="POST" action="/register">
+    <label>Username:</label>
+    <input type="text" name="username" required>
+
+    <label>Password:</label>
+    <input type="password" name="password" required>
+
+    <label>Account Type:</label>
+    <select name="account_type" required onchange="togglePremium(this.value)">
+      <option value="free">Free</option>
+      <option value="premium">Premium</option>
+    </select>
+
+    <div id="premiumOptions" style="display:none;">
+      <label>Choose Payment Plan:</label>
+      <select name="payment_method">
+        <option value="Monthly - ₹299">Monthly - ₹299</option>
+        <option value="Quarterly - ₹799">Quarterly - ₹799</option>
+        <option value="Yearly - ₹1999">Yearly - ₹1999</option>
+      </select>
+      <p><b>Premium Benefits:</b></p>
+      <ul>
+        <li>✔ Personalized meal plans</li>
+        <li>✔ Calorie tracking & charts</li>
+        <li>✔ AI-based diet suggestions</li>
+      </ul>
+        
+
+    </div>
+
+    <label>Veg Preference:</label>
+    <select name="veg_type">
+      <option value="veg">Vegetarian</option>
+      <option value="non-veg">Non-Vegetarian</option>
+    </select>
+
+    <label>Allergies (if any):</label>
+    <textarea name="allergies" placeholder="e.g., peanuts, milk"></textarea>
+
+    <label>Medical Conditions:</label>
+    <textarea name="medical_conditions" placeholder="e.g., BP, diabetes"></textarea>
+
+    <button type="submit">Create Account</button>
+  </form>
+
+  <p>Already have an account? <a href="/login">Login</a></p>
+
+  <script>
+    function togglePremium(value) {
+      document.getElementById('premiumOptions').style.display = (value === 'premium') ? 'block' : 'none';
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login - Smart Diet Planner</title>
+  <style>
+    body { font-family: Arial; background: #f5f6fa; text-align: center; }
+    form {
+      display: inline-block;
+      background: #fff;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      margin-top: 60px;
+      text-align: left;
+    }
+    label { display: block; margin-top: 10px; font-weight: bold; }
+    input { width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #ccc; border-radius: 5px; }
+    button {
+      background: #0984e3; color: white; border: none; padding: 10px 15px;
+      border-radius: 5px; margin-top: 15px; cursor: pointer;
+    }
+    button:hover { background: #74b9ff; }
+  </style>
+</head>
+<body>
+
+  <h2>Login</h2>
+  <form method="POST" action="/login">
+    <label>Username:</label>
+    <input type="text" name="username" required>
+
+    <label>Password:</label>
+    <input type="password" name="password" required>
+
+    <button type="submit">Login</button>
+  </form>
+
+  <p>Don't have an account? <a href="/register">Create one</a></p>
+
+</body>
+</html>

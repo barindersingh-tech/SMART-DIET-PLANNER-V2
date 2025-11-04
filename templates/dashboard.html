@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard</title>
+  <style>
+    body { font-family: Arial; background: #f5f6fa; text-align: center; }
+    .box {
+      display: inline-block;
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      margin-top: 60px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+    a {
+      display: block;
+      margin-top: 15px;
+      text-decoration: none;
+      background: #00cec9;
+      color: white;
+      padding: 10px;
+      border-radius: 5px;
+    }
+    a:hover { background: #81ecec; }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h2>Welcome, {{ username }}</h2>
+    <p>Account Type: <b>{{ account_type }}</b></p>
+
+    <a href="/diet">Start My Diet Plan</a>
+    <a href="/logout">Logout</a>
+  </div>
+
+</body>
+</html>

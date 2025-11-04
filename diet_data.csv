@@ -1,0 +1,19 @@
+meal_type,diet_type,goal,condition,meal,calories
+breakfast,veg,lose,none,Oats with milk and banana,250
+lunch,veg,lose,none,Grilled paneer salad,300
+snacks,veg,lose,none,Fruit bowl,150
+dinner,veg,lose,none,Vegetable soup with roti,250
+breakfast,veg,gain,none,Paratha with curd,400
+lunch,veg,gain,none,Rice with dal and ghee,500
+snacks,veg,gain,none,Dry fruits shake,350
+dinner,veg,gain,none,Paneer curry with rice,500
+breakfast,nonveg,lose,none,Boiled eggs and toast,300
+lunch,nonveg,lose,none,Grilled chicken with salad,350
+snacks,nonveg,lose,none,Fruit yogurt,150
+dinner,nonveg,lose,none,Boiled fish with veggies,300
+breakfast,nonveg,gain,none,Omelette with butter toast,450
+lunch,nonveg,gain,none,Chicken rice bowl,550
+snacks,nonveg,gain,none,Peanut butter smoothie,400
+dinner,nonveg,gain,none,Chicken curry with rice,600
+breakfast,veg,lose,BP,Oats with almond milk and berries,240
+lunch,veg,lose,BP,Quinoa salad with mixed veggies,280

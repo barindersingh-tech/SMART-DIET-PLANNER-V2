@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Personalized Diet Plan</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(135deg, #c9ffbf, #ffafbd);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 90%;
+            max-width: 700px;
+            border-collapse: collapse;
+            background-color: white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #4CAF50;
+            color: white;
+            text-transform: uppercase;
+            font-size: 15px;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        td {
+            color: #444;
+            font-size: 14px;
+        }
+
+        .summary {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 18px;
+            color: #222;
+            background: #fff;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn {
+            margin-top: 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .btn:hover {
+            background-color: #43a047;
+        }
+    </style>
+</head>
+<body>
+    <h1>Your Personalized Diet Plan</h1>
+
+    <table>
+        <tr>
+            <th>Meal</th>
+            <th>Recommended Items</th>
+        </tr>
+        <tr>
+            <td>Breakfast</td>
+            <td>{{ breakfast }}</td>
+        </tr>
+        <tr>
+            <td>Lunch</td>
+            <td>{{ lunch }}</td>
+        </tr>
+        <tr>
+            <td>Snacks</td>
+            <td>{{ snacks }}</td>
+        </tr>
+        <tr>
+            <td>Dinner</td>
+            <td>{{ dinner }}</td>
+        </tr>
+    </table>
+
+    <div class="summary">
+        <strong>Total Daily Calories:</strong> {{ calories }} kcal<br>
+        <strong>Goal:</strong> {{ goal }}
+    </div>
+
+    <a href="/diet_form"><button class="btn">Go Back</button></a>
+</body>
+</html>

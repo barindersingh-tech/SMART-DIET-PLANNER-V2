@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Diet Planner - User Details</title>
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(135deg, #a8edea, #fed6e3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .form-container {
+            background-color: white;
+            padding: 40px 50px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            width: 400px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 6px;
+            color: #444;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #43a047;
+        }
+
+        .logout {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            text-decoration: none;
+            color: #2a2a72;
+            font-weight: bold;
+        }
+
+        .logout:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>Enter Your Details</h1>
+
+        <form action="{{ url_for('diet_form') }}" method="POST">
+            <label for="weight">Weight (kg)</label>
+            <input type="number" name="weight" id="weight" placeholder="Enter your weight" required>
+
+            <label for="height">Height (cm)</label>
+            <input type="number" name="height" id="height" placeholder="Enter your height" required>
+
+            <label for="goal_weight">Goal Weight (kg)</label>
+            <input type="number" name="goal_weight" id="goal_weight" placeholder="Enter your goal weight" required>
+
+            <label for="goal">Fitness Goal</label>
+            <select name="goal" id="goal" required>
+                <option value="lose">Lose Weight</option>
+                <option value="gain">Gain Weight</option>
+                <option value="maintain">Maintain Weight</option>
+            </select>
+
+            <label for="diet_type">Diet Preference</label>
+            <select name="diet_type" id="diet_type" required>
+                <option value="veg">Vegetarian</option>
+                <option value="nonveg">Non-Vegetarian</option>
+            </select>
+
+            <label for="condition">Medical Condition</label>
+            <select name="condition" id="condition" required>
+                <option value="none">None</option>
+                <option value="bp">High Blood Pressure</option>
+                <option value="sugar">Diabetes</option>
+            </select>
+
+            <button type="submit">Generate My Diet Plan</button>
+        </form>
+
+        <a href="{{ url_for('login') }}" class="logout">Logout</a>
+    </div>
+</body>
+</html>
